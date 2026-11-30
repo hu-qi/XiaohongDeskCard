@@ -1,0 +1,12 @@
+{
+  "description": "小鸿桌牌微信小程序（开发者自行填写真实 AppID）",
+  "miniprogramRoot": "./",
+  "projectname": "xiaohong-deskcard",
+  "appid": "touristappid",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  }
+}
