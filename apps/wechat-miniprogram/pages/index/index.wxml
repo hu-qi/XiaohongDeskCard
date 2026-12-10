@@ -1,0 +1,86 @@
+<view class="page">
+  <view class="header">
+    <view class="header-eyebrow">XIAOHONG · DESK</view>
+    <view class="header-title">小鸿桌牌</view>
+    <view class="header-subtitle">把姓名、职位与组织同步至 240×240 原屏</view>
+  </view>
+
+  <view class="preview">
+    <view class="preview-top preview-top-{{theme}}">{{organization || '　'}}</view>
+    <view class="preview-body">
+      <view class="preview-name">{{name || '姓名'}}</view>
+      <view class="preview-title">{{title || '职位'}}</view>
+    </view>
+    <view class="preview-foot">XIAOHONG DESK</view>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">桌牌内容</view>
+    <view class="input-label">姓名</view>
+    <input class="field" value="{{name}}" maxlength="48" data-field="name"
+      bindinput="onInput" placeholder="必填，最多 48 个 UTF-8 字节"/>
+    <view class="input-label">职位</view>
+    <input class="field" value="{{title}}" maxlength="64" data-field="title"
+      bindinput="onInput" placeholder="最多 64 个 UTF-8 字节"/>
+    <view class="input-label">组织 / 单位</view>
+    <input class="field" value="{{organization}}" maxlength="96" data-field="organization"
+      bindinput="onInput" placeholder="最多 96 个 UTF-8 字节"/>
+    <view class="input-label">桌牌主题</view>
+    <picker range="{{themes}}" value="{{themeIndex}}" bindchange="changeTheme">
+      <view class="field picker">{{themes[themeIndex]}} <text>⌄</text></view>
+    </picker>
+    <view class="hint">字段以 UTF-8 字节数校验；中文通常占 3 字节，超限会拒绝发送。</view>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">连接设备</view>
+    <view class="mode-switch">
+      <button class="mode-button {{mode === 'ble' ? 'chosen' : ''}}"
+        data-mode="ble" bindtap="changeMode">蓝牙 BLE</button>
+      <button class="mode-button {{mode === 'wifi' ? 'chosen' : ''}}"
+        data-mode="wifi" bindtap="changeMode">Wi-Fi</button>
+    </view>
+
+    <block wx:if="{{mode === 'ble'}}">
+      <view class="hint">使用手机微信 BLE。星闪 SLE 请通过 HarmonyOS 原生应用连接。</view>
+      <button class="action secondary" loading="{{busy}}" disabled="{{busy || connected}}"
+        bindtap="scanBle">{{scanning ? '重新扫描' : '扫描小鸿设备'}}</button>
+      <block wx:for="{{devices}}" wx:key="deviceId">
+        <view class="device-row">
+          <view class="device-text">
+            <view>{{item.name}}</view>
+            <view class="hint">{{item.deviceId}} · RSSI {{item.RSSI}}</view>
+          </view>
+          <button size="mini" class="link-device" data-id="{{item.deviceId}}"
+            disabled="{{busy || connected}}" bindtap="connectBle">连接</button>
+        </view>
+      </block>
+      <block wx:if="{{connected}}">
+        <view class="connected">● BLE 已连接</view>
+        <button size="mini" bindtap="disconnectBle" disabled="{{busy}}">断开连接</button>
+      </block>
+      <view class="input-label">当前设备 revision（暂需手动确认）</view>
+      <input class="field" type="number" value="{{revision}}" data-field="revision"
+        bindinput="onInput" placeholder="新设备一般为 0"/>
+      <view class="hint">固件尚无 BLE 状态读取操作；版本未知时不要尝试发送。</view>
+    </block>
+
+    <block wx:else>
+      <view class="hint">仅支持 HTTPS。设备需先实现 TLS HTTP 服务与安全绑定，不能通过明文 HTTP 发送令牌。</view>
+      <view class="input-label">设备 HTTPS 地址</view>
+      <input class="field" value="{{endpoint}}" data-field="endpoint" bindinput="onInput"
+        placeholder="https://desk.example.com"/>
+      <view class="input-label">设备授权令牌（不写入本地缓存）</view>
+      <input class="field" password="true" value="{{token}}" data-field="token"
+        bindinput="onInput" placeholder="请输入已配对设备令牌"/>
+      <button class="action secondary" disabled="{{busy}}" bindtap="readWifi">读取设备状态</button>
+      <view class="hint">当前 revision：{{revision}}。发送时将自动重新读取版本，避免覆盖他人更改。</view>
+    </block>
+
+    <button class="action primary" disabled="{{busy || (mode === 'ble' && !connected)}}"
+      loading="{{busy}}" bindtap="send">更新桌牌</button>
+    <view class="status {{messageError ? 'status-error' : ''}}">{{message}}</view>
+    <view class="hint">只有设备返回有效业务 ACK / 状态快照才能确认成功。超时可能已执行，请先核实状态，不要直接重复点击。</view>
+  </view>
+  <view class="footer">协议 Desk Wire v1 · 产品开发预览版</view>
+</view>
