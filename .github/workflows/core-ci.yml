@@ -14,6 +14,10 @@ jobs:
           node-version: '22'
       - name: Reject committed DevEco signing credentials
         run: python3 tools/check_signing_safety.py --tracked
+      - name: Font coverage check (issue #1 risk 5)
+        run: |
+          python3 tools/check_font_coverage.py
+          python3 -m unittest discover -s tests -p "test_font_coverage.py" -v
       - name: Build provenance tool self-test (issue #7)
         # 溯源工具必须能解析真实形状的 manifest/log，且绝不把分支名当 commit
         run: python3 -m unittest discover -s tests -p "test_build_provenance.py" -v
