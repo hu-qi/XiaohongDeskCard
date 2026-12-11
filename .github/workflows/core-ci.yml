@@ -18,6 +18,10 @@ jobs:
         run: |
           python3 tools/check_font_coverage.py
           python3 -m unittest discover -s tests -p "test_font_coverage.py" -v
+      - name: Protocol identity cross-check (issue #2/#3)
+        run: |
+          python3 tools/check_protocol_identity.py
+          python3 -m unittest discover -s tests -p "test_protocol_identity.py" -v
       - name: Build provenance tool self-test (issue #7)
         # 溯源工具必须能解析真实形状的 manifest/log，且绝不把分支名当 commit
         run: python3 -m unittest discover -s tests -p "test_build_provenance.py" -v
