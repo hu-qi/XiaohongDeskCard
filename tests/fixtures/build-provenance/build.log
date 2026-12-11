@@ -1,0 +1,8 @@
+=== deskcard build start 2026-11-30T01:45:16+08:00 ===
+vendor commit under build: 25ca698acc5c50ac57096a451e4d0073c737742f
+[OHOS INFO] Current Node.js version is v14.21.1
+[OHOS INFO] Current ohpm version is 5.0.8
+[OHOS INFO] [GN] current_toolchain=//build/lite/toolchain:riscv32-linux-musl
+[OHOS INFO] [GN] host_toolchain=//build/toolchain/linux:clang_x64
+[OHOS INFO] [NINJA] [1/82] ACTION //base/startup/init/services/param/liteos:lite_ohos_param_to(//build/lite/toolchain:riscv32-linux-musl)
+build finished rc=0
