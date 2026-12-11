@@ -19,6 +19,8 @@ jobs:
         run: python3 -m unittest discover -s tests -p "test_build_provenance.py" -v
       - name: Router policy (Node 22 native TS stripping)
         run: node --experimental-strip-types --test tests/router.test.mjs
+      - name: Transport equivalence + race semantics (issue #5 XPORT-01/RACE-01)
+        run: node --experimental-strip-types --test tests/transport_equivalence.test.mjs
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
       - name: Compile
